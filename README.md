@@ -1,10 +1,10 @@
-# MCP Server – `<your-project-name>`
+# MCP Server – `Weather MCP Server`
 
 This project implements an MCP server built using the Model Context Protocol. It follows the [“Build an MCP server” tutorial](https://modelcontextprotocol.io/docs/develop/build-server) and provides custom tools for your application.
 
 ## Table of Contents
 
-- [MCP Server – `<your-project-name>`](#mcp-server--your-project-name)
+- [MCP Server – `Weather MCP Server`](#mcp-server--weather-mcp-server)
   - [Table of Contents](#table-of-contents)
   - [What this does](#what-this-does)
   - [Prerequisites](#prerequisites)
@@ -15,37 +15,41 @@ This project implements an MCP server built using the Model Context Protocol. It
   - [Logging \& Best Practices](#logging--best-practices)
   - [Troubleshooting](#troubleshooting)
 
-## What this does  
+## What this does
+
 This server exposes MCP tools that can be called by MCP clients (such as the Claude for Desktop client) to perform specific operations.  
 In the tutorial you followed, the example implements two tools: `get_alerts(state)` and `get_forecast(latitude, longitude)`.  
 In your version, you may have modified or added tools according to your use-case.
 
-## Prerequisites  
-- Python 3.10 or higher (or whichever version you used)  
-- MCP SDK version ≥ 1.2.0 (for Python) as described.  
-- (If applicable) `uv` tool (or equivalent) for running the server.  
-- Internet connection (if the tools query external APIs).  
+## Prerequisites
+
+- Python 3.10 or higher (or whichever version you used)
+- MCP SDK version ≥ 1.2.0 (for Python) as described.
+- (If applicable) `uv` tool (or equivalent) for running the server.
+- Internet connection (if the tools query external APIs).
 - For integration with Claude for Desktop: ensure you have the client installed and configured correctly.
 
-## Installation  
-1. Clone this repository:  
+## Installation
+
+1. Clone this repository:
+
    ```bash
-   git clone <repo-url>  
+   git clone <repo-url>
    cd <repo-name>
    ```
 
 2. Create and activate a virtual environment:
 
-    ```python3 -m venv .venv  
-    source .venv/bin/activate   # (on macOS/Linux)  
-    # or on Windows: .venv\Scripts\activate
-    ```
+   ```python3 -m venv .venv
+   source .venv/bin/activate   # (on macOS/Linux)
+   # or on Windows: .venv\Scripts\activate
+   ```
 
 3. Install dependencies:
 
-    ```
-    pip install mcp[cli] httpx  
-    ```
+   ```
+   pip install mcp[cli] httpx
+   ```
 
 ## Usage
 
@@ -55,7 +59,7 @@ To start the MCP server:
 
 or if you don’t use uv, simply:
 
-    python <server_file>.py  
+    python <server_file>.py
 
 The server will start listening for MCP host messages (via stdio or HTTP depending on your transport).
 
@@ -106,7 +110,7 @@ When a client sends a request:
 3. The MCP server receives a tool invocation via JSON-RPC (or HTTP) and executes it.
 
 4. The result is returned to the host, which then uses the LLM to formulate a natural language response to the user.
-(This flow is based on the “What’s happening under the hood” section of the tutorial.)
+   (This flow is based on the “What’s happening under the hood” section of the tutorial.)
 
 ## Logging & Best Practices
 
@@ -119,15 +123,15 @@ When a client sends a request:
 ## Troubleshooting
 
 - If the server isn’t showing up in the client (e.g., Claude for Desktop):
+
   - Check your JSON config syntax.
 
   - Ensure the path to your server script is absolute.
 
   - Make sure you fully quit and restart the client application.
+
 - If tool calls fail silently:
-  - Check client logs (e.g., ~/Library/Logs/Claude/mcp*.log on macOS).
+  - Check client logs (e.g., ~/Library/Logs/Claude/mcp\*.log on macOS).
   - Verify that your server runs without startup errors.
   - Confirm that your network/API access is working (for example, if using an external weather API).
 - If you're working outside the US and the example API only supports US locations: consider switching to a global API or adjust the logic accordingly.
-
-
